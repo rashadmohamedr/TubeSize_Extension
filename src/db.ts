@@ -53,13 +53,25 @@ class TubeSizeDatabase extends Dexie {
 
     constructor() {
         super(DB_NAME);
-        this.version(1).stores({
+        this.version(2).stores({
             siteUsage: "day",
             watchHistory: "day",
             videoMetaData: "videoKey",
+            meetCalls: "id, day, meetingCode, startedAt",
         });
         this.version(DB_SCHEMA_VERSION).stores(DB_STORES);
     }
+}
+
+export interface MeetCallRecord {
+  id: string;            // unique session ID per call tab
+  day: string;           // reuse TubeSize's DateKey helper (YYYY-MM-DD)
+  meetingCode: string;   // e.g. "abc-defg-hij"
+  url: string;
+  startedAt: number;     // epoch ms
+  endedAt: number;       // epoch ms
+  bytesSent: number;     // upload bytes
+  bytesReceived: number; // download bytes
 }
 
 const database = new TubeSizeDatabase();
